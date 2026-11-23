@@ -376,3 +376,15 @@ describe('landmine: integration set installs and verifies cleanly (smoke)', () =
  expect(all).toHaveLength(21);
  });
 });
+
+describe('Astro company website modules', () => {
+ it('loads SEO and contact independently, without depending on Next or React', async () => {
+ const seo = await loadIntegrationsByName(REGISTRY, ['astro-site', 'astro-site-seo']);
+ const leads = await loadIntegrationsByName(REGISTRY, ['astro-site', 'astro-site-leads']);
+ expect(seo.map(i => i.manifest.name)).toEqual(['astro-site', 'astro-site-seo']);
+ expect(leads.map(i => i.manifest.name)).toEqual(['astro-site', 'astro-site-leads']);
+ const base = JSON.parse(await fs.readFile(join(seo[0]!.dir, 'patch', 'package.json'), 'utf8'));
+ expect(Object.keys(base.dependencies)).toEqual(['astro']);
+ expect(seo[1]!.patchFiles.some(file => file.includes('contact'))).toBe(false);
+ });
+});

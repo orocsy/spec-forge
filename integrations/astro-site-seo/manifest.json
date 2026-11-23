@@ -1,0 +1,23 @@
+{
+  "name": "astro-site-seo",
+  "version": "1.0.0",
+  "category": "observability",
+  "description": "Robots, conditional sitemap and generated HTML checks",
+  "depends_on_integrations": [
+    "astro-site"
+  ],
+  "files_owned": [
+    "scripts/check-seo.mjs",
+    "src/pages/[map].xml.ts",
+    "src/pages/robots.txt.ts"
+  ],
+  "verification": {
+    "dev": "node --check scripts/check-seo.mjs"
+  },
+  "json_merges": [
+    {
+      "file": "package.json",
+      "patch_file": "package.json"
+    }
+  ]
+}

@@ -98,6 +98,7 @@ export const DeployTarget = z.enum([
  'render',
  'fly',
  'self-host-docker',
+ 'static-artifact',
 ]);
 
 export const DeploySpec = z

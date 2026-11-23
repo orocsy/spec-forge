@@ -1,0 +1,41 @@
+---
+import '../styles/site.css';
+import { labels, site, contactHref } from '../lib/site';
+interface Props { title: string; description: string; index?: boolean }
+const { title, description, index = true } = Astro.props;
+const pageTitle = title === site.name ? title : title + ' | ' + site.name;
+const indexed = Boolean(Astro.site && index);
+const canonical = indexed && Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+---
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={indexed ? 'index,follow' : 'noindex,nofollow'} />
+    {canonical && <link rel="canonical" href={canonical.href} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical.href} />}
+    {canonical && site.heroImage && <meta property="og:image" content={new URL(site.heroImage.src, canonical).href} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{labels.skip}</a>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label={site.name}>
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>{site.name}</strong><small>{site.subtitle}</small></span>
+      </a>
+      <nav aria-label={labels.nav}>
+        <a href="/">{labels.home}</a>
+        <a href="/#services">{labels.services}</a>
+        <a class="nav-contact" href={contactHref}>{site.contactLabel}</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer class="site-footer wrap"><span>{site.name}</span><a href={contactHref}>{site.contactLabel}</a></footer>
+  </body>
+</html>

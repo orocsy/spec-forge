@@ -1,0 +1,7 @@
+{
+  "scripts": {
+    "preview:leads": "node lead/local-preview.mjs",
+    "test:leads": "node --test lead/lead.test.mjs"
+  },
+  "devDependencies": { "sirv": "3.0.2", "zod": "4.1.13" }
+}

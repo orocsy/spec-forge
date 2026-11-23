@@ -95,3 +95,28 @@ MIT. See `LICENSE`.
 ## Status
 
 v0.1.0-alpha. Not yet published. Local development.
+
+## Static company website
+
+Use the Astro profile when the site is mostly pages and editorial content. It does not require a Next.js deployment or a React runtime.
+
+| Integration | Owns |
+| --- | --- |
+| astro-site | Static HTML, accessible navigation, homepage, Markdown services, 404 page, validated site config and theme variables |
+| astro-site-seo | robots, sitemap for public builds and a check of the generated HTML |
+| astro-site-leads | Optional native form, HTTP request handler and local SQLite preview |
+
+    pnpm exec tsx cli.ts scaffold examples/spec-astro-company-site-with-leads.json ./new-site
+    cd new-site
+    pnpm install
+    pnpm type-check
+    pnpm build
+    pnpm check:seo
+    pnpm test:leads
+    pnpm preview:leads
+
+Open the address printed by the preview server. The leads module adds a homepage link to `/contact/`. Change the page copy and theme variables in `site.config.json` and `src/styles/`, and add Markdown in `src/content/services/`. To omit the form and database entirely, scaffold `examples/spec-astro-company-site.json`.
+
+The default output is a private preview candidate with noindex and no sitemap. A public build needs reviewed site config, SITE_RELEASE=public and a real HTTPS SITE_ORIGIN. Public builds exclude unreviewed service entries. The optional contact form stays closed on public builds until LEAD_PUBLIC_ENABLED=true. Set it only after the same-origin POST /api/leads route and persistent storage are working in the target environment. Preview access control belongs to the host.
+
+The local server binds to the loopback address and uses a private ignored SQLite file. It is a test adapter, not a cloud deployment adapter. Connect the handler to the project's chosen HTTP runtime and durable store after confirming authorization, retention, rate limits and the intake owner's access. The static-artifact deployment value records that the output is dist; it does not deploy anything.

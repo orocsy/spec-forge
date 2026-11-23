@@ -1,0 +1,24 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ServiceGrid from '../components/ServiceGrid.astro';
+import { contactHref, site } from '../lib/site';
+import { visibleServices } from '../lib/services';
+const services = await visibleServices();
+---
+<SiteLayout title={site.name} description={site.description}>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>{site.headline.map((line) => <span>{line}</span>)}</h1>
+      <p>{site.intro}</p>
+      <div class="actions">
+        <a class="button" href={contactHref}>{site.contactLabel} <span aria-hidden="true">↗</span></a>
+        {services.length > 0 && <a class="text-link" href="#services">{site.serviceLabel} <span aria-hidden="true">↓</span></a>}
+      </div>
+    </div>
+    {site.heroImage
+      ? <img class="hero-media" src={site.heroImage.src} alt={site.heroImage.alt} width="960" height="660" fetchpriority="high" />
+      : <div class="hero-media hero-pattern" aria-hidden="true"></div>}
+  </section>
+  <ServiceGrid title={site.servicesTitle} items={services} />
+  {(!site.contactPath) && <section id="contact" class="contact-band"><h2>{site.contactTitle}</h2><p>{site.contactIntro}</p></section>}
+</SiteLayout>

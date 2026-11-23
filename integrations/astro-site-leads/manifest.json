@@ -1,0 +1,29 @@
+{
+  "name": "astro-site-leads",
+  "version": "1.0.0",
+  "category": "observability",
+  "description": "Native contact form, request handler and loopback SQLite preview",
+  "depends_on_integrations": [
+    "astro-site"
+  ],
+  "files_owned": [
+    "lead/handler.mjs",
+    "lead/lead.test.mjs",
+    "lead/local-preview.mjs",
+    "lead/local-store.mjs",
+    "src/pages/contact.astro"
+  ],
+  "verification": {
+    "dev": "node --test lead/lead.test.mjs"
+  },
+  "json_merges": [
+    {
+      "file": "package.json",
+      "patch_file": "package.json"
+    },
+    {
+      "file": "site.config.json",
+      "patch_file": "site.config.json"
+    }
+  ]
+}

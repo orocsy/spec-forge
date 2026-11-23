@@ -1,0 +1,14 @@
+{
+  "name": "Example Studio",
+  "subtitle": "Independent advisory",
+  "lang": "en",
+  "description": "Independent advice for teams planning their next market.",
+  "headline": ["Find your next", "market with clarity"],
+  "intro": "Find a starting point for research, positioning and the decisions that follow.",
+  "servicesTitle": "How we help",
+  "serviceLabel": "Explore services",
+  "contactLabel": "Get in touch",
+  "contactTitle": "Tell us what you are planning",
+  "contactIntro": "Share where you are today and the decision you are working toward.",
+  "reviewed": false
+}

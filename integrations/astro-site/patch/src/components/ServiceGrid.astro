@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { labels } from '../lib/site';
+import { servicePath } from '../lib/services';
+interface Props { title: string; items: CollectionEntry<'services'>[] }
+const { title, items } = Astro.props;
+---
+{items.length > 0 && (
+  <section id="services" class="services">
+    <div class="section-head"><h2>{title}</h2></div>
+    <ul class="service-grid">
+      {items.map((item) => (
+        <li><a href={servicePath(item.id)}>
+          <h3>{item.data.title}</h3>
+          <p>{item.data.summary}</p>
+          <span>{labels.details} <span aria-hidden="true">↗</span></span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+)}

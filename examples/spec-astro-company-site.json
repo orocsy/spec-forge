@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "name": "astro-company-site",
+    "description": "Astro company website with optional website integrations",
+    "version": "0.1.0",
+    "spec_schema_version": 1
+  },
+  "deploy": {
+    "target": "static-artifact"
+  },
+  "features": [
+    {
+      "id": "F1",
+      "title": "Render the homepage and service pages",
+      "done_when": [
+        "Built HTML is readable without JavaScript"
+      ]
+    }
+  ],
+  "integrations": [
+    {
+      "name": "astro-site",
+      "version": "1.0.0",
+      "category": "observability"
+    },
+    {
+      "name": "astro-site-seo",
+      "version": "1.0.0",
+      "category": "observability"
+    }
+  ]
+}

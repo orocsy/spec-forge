@@ -1,0 +1,28 @@
+{
+  "name": "astro-site",
+  "version": "1.0.0",
+  "category": "observability",
+  "description": "Static content website foundation using Astro, typed configuration and Markdown services",
+  "depends_on_integrations": [],
+  "files_owned": [
+    ".gitignore",
+    "astro.config.mjs",
+    "package.json",
+    "site.config.json",
+    "src/components/ServiceGrid.astro",
+    "src/content.config.ts",
+    "src/content/services/market-research.md",
+    "src/layouts/SiteLayout.astro",
+    "src/lib/release.mjs",
+    "src/lib/services.ts",
+    "src/lib/site.ts",
+    "src/pages/404.astro",
+    "src/pages/index.astro",
+    "src/pages/services/[slug].astro",
+    "src/styles/site.css",
+    "tsconfig.json"
+  ],
+  "verification": {
+    "dev": "pnpm exec astro --version"
+  }
+}

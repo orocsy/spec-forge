@@ -1,0 +1,26 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { site } from '../lib/site';
+const zh = site.lang === 'zh-CN';
+const active = !Astro.site || import.meta.env.LEAD_PUBLIC_ENABLED === 'true';
+---
+<SiteLayout title={site.contactLabel} description={site.contactIntro} index={false}>
+  <section class="reading">
+    <h1>{site.contactTitle}</h1>
+    <p class="lede">{site.contactIntro}</p>
+    {!Astro.site ? <p>{zh ? '本地演示，请使用测试资料。' : 'Local preview. Use test details only.'}</p> : <p>{zh ? '收到咨询后，工作人员会按你提供的方式联系你。' : 'Your details will be used to follow up on this inquiry.'}</p>}
+    {active ? <form class="lead-form" action="/api/leads" method="post">
+      <label>{zh ? '企业或团队名称' : 'Company or team'} <input name="company" autocomplete="organization" required maxlength="120" /></label>
+      <label>{zh ? '工作邮箱' : 'Work email'} <input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+      <label>{zh ? '你想讨论什么？' : 'What would you like to discuss?'} <textarea name="message" required maxlength="2000" rows="5"></textarea></label>
+      <button class="button" type="submit">{zh ? '提交咨询' : 'Send inquiry'}</button>
+    </form> : <p>{zh ? '在线咨询暂未开放。' : 'Online inquiries are currently closed.'}</p>}
+  </section>
+</SiteLayout>
+<style>
+  .lead-form { display:grid;gap:1rem;max-width:36rem; }
+  label { display:grid;gap:.3rem;font-weight:600; }
+  input,textarea { width:100%;font:inherit;padding:.65rem;border:1px solid var(--line);color:var(--ink);background:white; }
+  textarea { resize:vertical; }
+  button { justify-self:start; }
+</style>

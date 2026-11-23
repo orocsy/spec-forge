@@ -1,0 +1,21 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { visibleServices } from '../../lib/services';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { contactHref, labels, site } from '../../lib/site';
+export async function getStaticPaths() {
+  return (await visibleServices()).map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+interface Props { service: CollectionEntry<'services'> }
+const { service } = Astro.props;
+const { Content } = await render(service);
+---
+<SiteLayout title={service.data.title} description={service.data.summary}>
+  <article class="reading">
+    <a class="text-link" href="/#services">← {labels.services}</a>
+    <h1>{service.data.title}</h1>
+    <p class="lede">{service.data.summary}</p>
+    <Content />
+    <a class="button" href={contactHref}>{site.contactLabel} <span aria-hidden="true">↗</span></a>
+  </article>
+</SiteLayout>

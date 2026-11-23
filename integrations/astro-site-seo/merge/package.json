@@ -1,0 +1,4 @@
+{
+  "scripts": { "check:seo": "node scripts/check-seo.mjs" },
+  "devDependencies": { "parse5": "8.0.0", "fast-xml-parser": "5.8.0" }
+}
