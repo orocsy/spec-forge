@@ -2,7 +2,9 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { site } from '../lib/site';
 const zh = site.lang === 'zh-CN';
-const active = !Astro.site || import.meta.env.LEAD_PUBLIC_ENABLED === 'true';
+const active = Astro.site
+  ? import.meta.env.LEAD_PUBLIC_ENABLED === 'true'
+  : import.meta.env.LEAD_PREVIEW_ENABLED !== 'false';
 ---
 <SiteLayout title={site.contactLabel} description={site.contactIntro} index={false}>
   <section class="reading">

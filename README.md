@@ -105,6 +105,7 @@ Use the Astro profile when the site is mostly pages and editorial content. It do
 | astro-site | Static HTML, accessible navigation, homepage, Markdown services, 404 page, validated site config and theme variables |
 | astro-site-seo | robots, sitemap for public builds and a check of the generated HTML |
 | astro-site-leads | Optional native form, HTTP request handler and local SQLite preview |
+| astro-site-ci | Optional GitHub Actions workflow that checks the build and every generated HTML route on mobile, and packages a preview artifact |
 
     pnpm exec tsx cli.ts scaffold examples/spec-astro-company-site-with-leads.json ./new-site
     cd new-site
@@ -112,10 +113,14 @@ Use the Astro profile when the site is mostly pages and editorial content. It do
     pnpm type-check
     pnpm build
     pnpm check:seo
+    pnpm exec playwright install chromium webkit
+    pnpm check:mobile
     pnpm test:leads
     pnpm preview:leads
 
 Open the address printed by the preview server. The leads module adds a homepage link to `/contact/`. Change the page copy and theme variables in `site.config.json` and `src/styles/`, and add Markdown in `src/content/services/`. To omit the form and database entirely, scaffold `examples/spec-astro-company-site.json`.
+
+Commit the generated `pnpm-lock.yaml` with the site. The included CI uploads only the verified preview `dist/` directory. Remove `astro-site-ci` from the spec to omit the workflow and browser dependency. Deployment is a separate integration choice. A provider adapter should activate the exact checked artifact in an authorized preview environment, test the public HTTP entry point and recorded release, and expose a recovery step. Configure production and its credentials independently.
 
 The default output is a private preview candidate with noindex and no sitemap. A public build needs reviewed site config, SITE_RELEASE=public and a real HTTPS SITE_ORIGIN. Public builds exclude unreviewed service entries. The optional contact form stays closed on public builds until LEAD_PUBLIC_ENABLED=true. Set it only after the same-origin POST /api/leads route and persistent storage are working in the target environment. Preview access control belongs to the host.
 

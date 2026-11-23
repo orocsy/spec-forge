@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { loadIntegration, loadIntegrationsByName } from '../layer2/index.js';
+import { topoSort } from '../layer2/manifest-loader.js';
 import { orchestrate } from '../layer3/orchestrator.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -381,8 +382,12 @@ describe('Astro company website modules', () => {
  it('loads SEO and contact independently, without depending on Next or React', async () => {
  const seo = await loadIntegrationsByName(REGISTRY, ['astro-site', 'astro-site-seo']);
  const leads = await loadIntegrationsByName(REGISTRY, ['astro-site', 'astro-site-leads']);
+ const ci = await loadIntegrationsByName(REGISTRY, ['astro-site-ci', 'astro-site-seo', 'astro-site']);
  expect(seo.map(i => i.manifest.name)).toEqual(['astro-site', 'astro-site-seo']);
  expect(leads.map(i => i.manifest.name)).toEqual(['astro-site', 'astro-site-leads']);
+ const ordered = topoSort(ci);
+ expect(ordered.map(i => i.manifest.name)).toEqual(['astro-site', 'astro-site-seo', 'astro-site-ci']);
+ expect(ordered[2]!.patchFiles).toContain('.github/workflows/website-ci.yml');
  const base = JSON.parse(await fs.readFile(join(seo[0]!.dir, 'patch', 'package.json'), 'utf8'));
  expect(Object.keys(base.dependencies)).toEqual(['astro']);
  expect(seo[1]!.patchFiles.some(file => file.includes('contact'))).toBe(false);

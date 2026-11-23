@@ -1,0 +1,43 @@
+name: Astro website checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.5.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm type-check
+      - run: pnpm run --if-present test:leads
+      - run: pnpm build
+      - run: pnpm check:seo
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm check:mobile
+      - name: Build the shareable preview with intake closed
+        run: pnpm build && pnpm check:seo
+        env:
+          LEAD_PREVIEW_ENABLED: 'false'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preview-site-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

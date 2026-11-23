@@ -1,0 +1,23 @@
+{
+  "name": "astro-site-ci",
+  "version": "1.0.0",
+  "category": "observability",
+  "description": "GitHub checks and private preview artifact for a static Astro site",
+  "depends_on_integrations": [
+    "astro-site",
+    "astro-site-seo"
+  ],
+  "files_owned": [
+    ".github/workflows/website-ci.yml",
+    "scripts/check-mobile.mjs"
+  ],
+  "verification": {
+    "dev": "pnpm check:mobile"
+  },
+  "json_merges": [
+    {
+      "file": "package.json",
+      "patch_file": "package.json"
+    }
+  ]
+}
