@@ -1,0 +1,4 @@
+interface:
+  display_name: "Website Design and Demo"
+  short_description: "Research, design, and demo a company website"
+  default_prompt: "Use $website-design-demo to explore visual directions and prepare a browser-verified client demo."

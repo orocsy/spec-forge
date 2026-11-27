@@ -125,3 +125,9 @@ Commit the generated `pnpm-lock.yaml` with the site. The included CI uploads onl
 The default output is a private preview candidate with noindex and no sitemap. A public build needs reviewed site config, SITE_RELEASE=public and a real HTTPS SITE_ORIGIN. Public builds exclude unreviewed service entries. The optional contact form stays closed on public builds until LEAD_PUBLIC_ENABLED=true. Set it only after the same-origin POST /api/leads route and persistent storage are working in the target environment. Preview access control belongs to the host.
 
 The local server binds to the loopback address and uses a private ignored SQLite file. It is a test adapter, not a cloud deployment adapter. Connect the handler to the project's chosen HTTP runtime and durable store after confirming authorization, retention, rate limits and the intake owner's access. The static-artifact deployment value records that the output is dist; it does not deploy anything.
+
+### Website design and customer review
+
+Use the [website-design-demo skill](skills/website-design-demo/SKILL.md) to research visual references, choose the reading order and main action, build comparable previews, and prepare a review link, recording, or PDF. Install the `skills/website-design-demo` folder in the agent environment that handles design reviews. The workflow also applies to existing sites and other frameworks.
+
+For a new Astro site, carry the chosen design into the profile above. Use `astro-site-seo` for generated HTML checks and `astro-site-ci` for mobile browser checks and the preview artifact.
